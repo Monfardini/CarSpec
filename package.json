@@ -1,0 +1,61 @@
+{
+  "name": "carspec-museum",
+  "version": "0.1.0",
+  "description": "Interactive 3D car museum inspired by Gran Turismo",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "db:generate": "prisma generate",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "next": "14.0.4",
+    "react": "^18",
+    "react-dom": "^18",
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@prisma/client": "^5.7.1",
+    "prisma": "^5.7.1",
+    "three": "^0.159.0",
+    "@types/three": "^0.159.0",
+    "@react-three/fiber": "^8.15.12",
+    "@react-three/drei": "^9.92.7",
+    "lucide-react": "^0.300.0",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.2.0",
+    "framer-motion": "^10.16.16",
+    "axios": "^1.6.2",
+    "date-fns": "^3.0.6",
+    "slugify": "^1.6.6",
+    "sharp": "^0.33.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.0",
+    "autoprefixer": "^10.0.1",
+    "postcss": "^8",
+    "eslint": "^8",
+    "eslint-config-next": "14.0.4",
+    "tsx": "^4.6.2",
+    "@tailwindcss/typography": "^0.5.10"
+  },
+  "keywords": [
+    "cars",
+    "3d-models",
+    "automotive",
+    "museum",
+    "gran-turismo",
+    "nextjs",
+    "threejs",
+    "specifications"
+  ],
+  "author": "CarSpec Team",
+  "license": "MIT"
+}

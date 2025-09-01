@@ -1,0 +1,84 @@
+// Prisma schema file,
+// the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Car {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  brand       String
+  model       String
+  year        Int
+  generation  String?
+  category    String   // Sports Car, Sedan, SUV, etc.
+  country     String
+  
+  // Technical Specifications
+  engine      Json     // {type, displacement, cylinders, configuration}
+  performance Json     // {power, torque, topSpeed, acceleration}
+  dimensions  Json     // {length, width, height, wheelbase, weight}
+  drivetrain  Json     // {type, transmission, drive}
+  
+  // Visual Assets
+  model3dUrl  String?  // URL para o modelo 3D
+  images      Json     // Array de URLs das imagens
+  
+  // Historical Data
+  history     Json     // Timeline de eventos importantes
+  racingHeritage Json? // Dados de corridas e conquistas
+  salesData   Json?    // Dados de vendas e produção
+  
+  // Content
+  description String?  @db.Text
+  trivia      Json?    // Curiosidades e fatos interessantes
+  
+  // Metadata
+  featured    Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  collections CarCollection[]
+  
+  @@map("cars")
+}
+
+model Collection {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?  @db.Text
+  isDefault   Boolean  @default(false) // Para coleções como "Favoritos"
+  
+  // Metadata
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  cars        CarCollection[]
+  
+  @@map("collections")
+}
+
+model CarCollection {
+  id           String   @id @default(cuid())
+  carId        String
+  collectionId String
+  addedAt      DateTime @default(now())
+  
+  // Relations
+  car          Car        @relation(fields: [carId], references: [id], onDelete: Cascade)
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  
+  @@unique([carId, collectionId])
+  @@map("car_collections")
+}

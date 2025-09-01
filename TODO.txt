@@ -1,0 +1,26 @@
+---
+## 🎯 **Roadmap**
+### **Fase 1 - MVP** ✅
+- [x] Estrutura base do projeto
+- [x] Interface inspirada no GT7
+- [x] Sistema básico de visualização
+- [x] Banco de dados configurado
+
+### **Fase 2 - 3D & Conteúdo** 🔄
+- [ ] Integração completa do Three.js
+- [ ] Primeiros 10 carros com modelos 3D
+- [ ] Sistema de favoritos
+- [ ] Busca e filtros
+
+### **Fase 3 - Expansão** 📋
+- [ ] 50+ carros no catálogo
+- [ ] API pública
+- [ ] Sistema de coleções avançado
+- [ ] Dados de APIs externas
+
+### **Fase 4 - Premium** 🚀
+- [ ] App mobile (React Native)
+- [ ] Realidade aumentada (AR)
+- [ ] Modo VR para visualização
+- [ ] Sistema de gamificação
+---
